@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>山海异兽图鉴</title>
+    <meta name="description" content="山海经异兽图片、拼音、来源、形态与效用整理图鉴。">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="atlas-shell">
+      <header class="topbar" aria-label="图鉴概览">
+        <div class="masthead">
+          <p class="eyebrow">Shanhai Bestiary Atlas</p>
+          <h1>山海异兽图鉴</h1>
+          <p>图像生成记录：182 / 192，另有 10 个待校字占位。</p>
+        </div>
+        <dl class="metrics" aria-label="生成统计">
+          <div>
+            <dt>已成图</dt>
+            <dd id="statGenerated">182</dd>
+          </div>
+          <div>
+            <dt>待校字</dt>
+            <dd id="statPending">10</dd>
+          </div>
+          <div>
+            <dt>当前显示</dt>
+            <dd id="statShown">192</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="control-deck" aria-label="筛选异兽">
+        <div class="toolbar" aria-label="筛选异兽">
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索名称、拼音、特征、来源" autocomplete="off">
+          </label>
+          <select id="categoryFilter" aria-label="按大类筛选">
+            <option value="all">全部大类</option>
+            <option value="走兽">走兽</option>
+            <option value="鸟禽">鸟禽</option>
+            <option value="水族">水族</option>
+            <option value="蛇虫">蛇虫</option>
+            <option value="特殊归类">特殊归类</option>
+          </select>
+          <select id="statusFilter" aria-label="按生成状态筛选">
+            <option value="all">全部状态</option>
+            <option value="generated">已生成</option>
+            <option value="pending">待校字</option>
+          </select>
+          <div class="toolbar-actions" aria-label="快捷操作">
+            <button id="randomButton" class="tool-button" type="button">随机一兽</button>
+            <button id="clearButton" class="tool-button" type="button">清除筛选</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="异兽图片与介绍">
+        <aside class="beast-list" aria-label="异兽列表">
+          <div class="list-heading">
+            <span id="shownMeta">全部条目</span>
+            <strong id="resultCount">5</strong>
+          </div>
+          <div id="beastCards" class="cards"></div>
+        </aside>
+
+        <article id="detailPanel" class="detail-panel" aria-live="polite"></article>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
